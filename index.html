@@ -476,18 +476,20 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .poster img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 24px 50px rgba(150,60,0,.25)}
 .poster figcaption{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
 .svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
-.sc{background:var(--card);border:2px solid var(--or);border-radius:18px;padding:22px 24px;transition:transform .3s,box-shadow .3s;display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;align-items:start}
+.sc{background:var(--card);border:2px solid var(--or);border-radius:18px;padding:22px 24px;transition:transform .3s,box-shadow .3s;display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;align-items:start;position:relative}
 .sc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(255,112,8,.18)}
 .sc .n{width:56px;height:56px;border-radius:14px;background:var(--or);color:#fff;font:800 24px "Inter Tight",Pretendard,sans-serif;display:grid;place-items:center}
-.sc h3{margin:2px 0 4px;font-size:20px;line-height:1.35;color:var(--or2)}
-.sc .en{font:800 13px "Inter Tight",Pretendard,sans-serif;color:var(--mut);margin:0 0 12px}
+.sc .pi{position:absolute;top:19px;right:22px;width:44px;height:44px;color:var(--or);pointer-events:none}
+.sc .pi svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.sc h3{margin:2px 0 4px;padding-right:58px;font-size:20px;line-height:1.35;color:var(--or2)}
+.sc .en{font:800 13px "Inter Tight",Pretendard,sans-serif;color:var(--mut);margin:0 0 12px;padding-right:58px}
 .sc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .sc li{font-size:14px;background:var(--bg2);padding:5px 11px;border-radius:999px}
 .cg{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .cg span{background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:10px;font-size:15px}
 h3.lb{font-size:18px;margin:0 0 14px}
 @media(max-width:900px){.sv2{grid-template-columns:1fr}.poster{position:static;max-width:460px;margin:0 auto}}
-@media(max-width:480px){.sc{grid-template-columns:1fr}.sc .n{width:46px;height:46px;font-size:20px}}
+@media(max-width:480px){.sc{grid-template-columns:1fr}.sc .n{width:46px;height:46px;font-size:20px}.sc .pi{width:36px;height:36px;top:16px;right:16px}.sc h3,.sc .en{padding-right:0}}
 </style>
 <section class="band svcband" id="about"><div class="wrap">
   <span class="kick">주요 서비스</span>
@@ -1168,15 +1170,16 @@ const $=id=>document.getElementById(id);
 
 $('cg').innerHTML=['공공/지자체/협회/재단','OTT/엔터테인먼트/미디어','공업(경·중화학공업/제철/전자 등)','소비자 서비스업','생산자 서비스업','교육/교육기관'].map(t=>`<span>${esc(t)}</span>`).join('');
 
+const pico=['<svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect x="3" y="8" width="38" height="28" rx="5"/><path d="M18 15 L31.5 22 L18 29 Z" fill="currentColor" stroke="none"/></svg>','<svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="M22 22 V5"/><path d="M16.5 10.5 L22 5 L27.5 10.5"/><rect x="7" y="22" width="30" height="18" rx="3"/><path d="M7 30 H37" stroke-width="1.6"/><path d="M22 30 V40" stroke-width="1.6"/></svg>','<svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><mask id="piStamp03" maskUnits="userSpaceOnUse" x="0" y="0" width="44" height="44"><rect width="44" height="44" fill="#fff"/><path d="M29.4 33 L31.7 35.4 L36 30.4" fill="none" stroke="#000" stroke-width="2.1"/></mask><rect x="9" y="4" width="22" height="36" rx="3" stroke-width="2.2"/><path d="M14 12 H26" stroke-width="1.6"/><path d="M14 18 H26" stroke-width="1.6"/><path d="M14 24 H21" stroke-width="1.6"/><circle cx="32.5" cy="33" r="7.6" fill="currentColor" stroke="none" mask="url(#piStamp03)"/></svg>','<svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect x="3" y="8" width="38" height="28" rx="4" stroke-width="2.2"/><path d="M3 15 H41" stroke-width="1.6"/><path d="M18 20 L12 25.5 L18 31" stroke-width="2.2"/><path d="M26 20 L32 25.5 L26 31" stroke-width="2.2"/><path d="M24 18.5 L20 32.5" stroke-width="1.8"/></svg>','<svg viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="M7 23 A15 15 0 0 1 37 23"/><rect x="4.5" y="24" width="7" height="11" rx="3"/><rect x="32.5" y="24" width="7" height="11" rx="3"/><path d="M36 35 V40 H27" stroke-width="1.9"/><circle cx="26" cy="40" r="1.4" fill="currentColor" stroke="none"/></svg>'];
 const svc=[
- ['01','미디어 & 콘텐츠 현지화 전담 센터',['게임(LQA·보드게임) 전문 현지화','숏츠·SNS 미디어 현지화','방송·영화 콘텐츠 및 프리뷰 번역','외국인 안전·교육 영상 및 소리펜 교재 및 교구 제작','원어민 성우 더빙','기타 순차 및 동시 통역 지원','학술교구 및 교재 제작 및 출판','AI 더빙 영상 검수 및 제작']],
- ['02','비즈니스 & DTP 디자인 전담 & 출판 인쇄 센터',['IR DECK·투자 제안서 컨설팅 및 현지화','상세페이지·카탈로그 제작 인쇄 및 현지화','K-푸드 메뉴판·레시피 제작 및 현지화','기업/국가 백서 제작 및 인쇄','비즈니스 현장 통역 지원','DTP 디자인 작업','인쇄·제본 종합 출판','K-뷰티·K-푸드 글로벌 소싱 & 해외↔국내 입점 지원']],
- ['03','특수 법률 & 기술·공증 전담 센터',['수사·사법 기관 대응 및 수사번역','공증 수속 & 아포스티유','기술서 & 장비 매뉴얼·설명서 현지화','법률·수사 현장 번역, 통역','보안 계약서 검수']],
- ['04','IT & 학술 & 통계 컨설팅 전담 센터',['웹사이트 & 모바일 앱(App) 현지화','해외 저널 게재 논문 컨설팅 및 현지화','학술 컨설팅','학술대회·세미나 통역 지원','데이터 크롤링 및 통계 지원','전문 교정·검수','원어민 파이널 리라이팅']],
- ['05','MICE & 글로벌 통역 전담 센터',['국제회의·컨벤션 수행 통역','전시회·비즈니스 미팅 통역','해외↔국내 전시 기획·운영 턴키','현장 의전','해외 바이어 대응','76+ 다국어 현장·원격 통역','산업별 전문 통역 지원','외국인 전담 CS','글로벌 전화 예약대행 지원']]
+ ['01','미디어 & 콘텐츠 현지화 전담 센터',['게임(LQA & 보드게임) 전문 현지화','숏츠 & SNS 미디어 현지화','방송 & 영화 콘텐츠 및 프리뷰 번역','외국인 안전 & 교육 영상 및 소리펜 교재 및 교구 제작','원어민 성우 더빙','기타 순차 및 동시 통역 지원','학술교구 및 교재 제작 및 출판','AI 더빙 영상 검수 및 제작']],
+ ['02','비즈니스 & DTP 디자인 전담 & 출판 인쇄 센터',['IR DECK & 투자 제안서 컨설팅 및 현지화','상세페이지 & 카탈로그 제작 인쇄 및 현지화','K-푸드 메뉴판 & 레시피 제작 및 현지화','기업/국가 백서 제작 및 인쇄','비즈니스 현장 통역 지원','DTP 디자인 작업','인쇄 & 제본 종합 출판','K-뷰티 & K-푸드 글로벌 소싱 & 해외↔국내 입점 지원']],
+ ['03','특수 법률 & 기술 & 공증 전담 센터',['수사 & 사법 기관 대응 및 수사번역','공증 수속 & 아포스티유','기술서 & 장비 매뉴얼 & 설명서 현지화','법률 & 수사 현장 번역, 통역','보안 계약서 검수']],
+ ['04','IT & 학술 & 통계 컨설팅 전담 센터',['웹사이트 & 모바일 앱(App) 현지화','해외 저널 게재 논문 컨설팅 및 현지화','학술 컨설팅','학술대회 & 세미나 통역 지원','데이터 크롤링 및 통계 지원','전문 교정 & 검수','원어민 파이널 리라이팅']],
+ ['05','MICE & 글로벌 통역 전담 센터',['국제회의 & 컨벤션 수행 통역','전시회 & 비즈니스 미팅 통역','해외↔국내 전시 기획 & 운영 턴키','현장 의전','해외 바이어 대응','76+ 다국어 현장 & 원격 통역','산업별 전문 통역 지원','외국인 전담 CS','글로벌 전화 예약대행 지원']]
 ];
 const en=['Media & Creative','Business & Design','Legal & Tech','IT & Academic','MICE & Interpretation'];
-$('svc').innerHTML=svc.map(([n,t,l],i)=>`<div class="sc"><div class="n">${n}</div><div><h3>${esc(t)}</h3><p class="en">${en[i]}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
+$('svc').innerHTML=svc.map(([n,t,l],i)=>`<div class="sc"><div class="n">${n}</div><div class="pi">${pico[i]}</div><div><h3>${esc(t)}</h3><p class="en">${en[i]}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
 
 const bars=(rows,unit)=>{const m=Math.max(...rows.map(r=>r[1]));return rows.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="bar"><i style="width:${Math.max(1.5,v/m*100)}%"></i></div><span class="v">${v.toLocaleString('ko-KR')}${unit}</span></div>`).join('')};
 $('amt').innerHTML=bars([['크몽',448223695],['재능넷',110728126],['재능아지트',34369595],['크레벅스',1933000]],'원');

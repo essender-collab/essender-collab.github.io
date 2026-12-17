@@ -1248,7 +1248,7 @@ $('yrs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('hmb').addEventListener('click',()=>{hx=true;drawH();});
 drawH();
 
-const preBase=['按语言、任务与行业组建专案组［PM + 行业专家］','作业前通读原文','必要时派驻人员或以 Zoom 会议确认语气'];
+const preBase=['按语言、任务与行业组建项目组［PM + 行业专家］','作业前通读原文','必要时派驻人员或以 Zoom 会议确认语气'];
 const gl='按行业提取并锁定术语表';
 const docs='作业确认书 / 公证证明 / 交易明细';
 const P=[
@@ -1261,7 +1261,7 @@ const P=[
  {n:'平台入驻与营销',pre:['市场与平台诊断会议（Amazon、乐天、Shopee 等）','为目标市场配备母语营销专家','提前检查上架资料与商品数据'],docs:'作业确认书 / 交易明细',s:['市场、竞品与平台政策初步分析','上架资料、商品页面与品牌文案的本地化','母语营销专家第一次语气审阅','客户确认语气（第二次）[on request]','平台注册、本地关键词 SEO 与初始广告设置','监测当地反应，反馈并入最终修改','最终润色与交付［精修 + AI 检测器最终检查］']}
 ];
 let pi=0;
-const preShort=x=>{const m=[['专案组','专案组 · PM + 行业专家'],['术语表','行业术语表提取'],['通读原文','原文分析'],['Zoom','语气确认会议 / Zoom'],['按语言','专案组 · PM + 行业专家'],['按行业','行业术语表']];for(const [k,v] of m){if(x.includes(k))return v;}return x.length>26?x.slice(0,25)+'…':x;};
+const preShort=x=>{const m=[['项目组','项目组 · PM + 行业专家'],['术语表','行业术语表提取'],['通读原文','原文分析'],['Zoom','语气确认会议 / Zoom'],['按语言','项目组 · PM + 行业专家'],['按行业','行业术语表']];for(const [k,v] of m){if(x.includes(k))return v;}return x.length>26?x.slice(0,25)+'…':x;};
 const drawP=()=>{const p=P[pi];
  $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',i===pi));
  const steps=p.s.map((x,i)=>{const opt=/\[on request\]/i.test(x);const t=x.replace(/\s*\[on request\]\s*/gi,' ').trim();const last=i===p.s.length-1;return `<li class="nd${opt?' opt':''}${last?' last':''}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="tx">${esc(t)}</span>${opt?'<em>可选</em>':''}</li>`;}).join('');

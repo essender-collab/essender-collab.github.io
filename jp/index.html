@@ -1268,7 +1268,7 @@ const preShort=x=>{const m=[['最適チーム','最適チーム · PM + 分野�
 const drawP=()=>{const p=P[pi];
  $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',i===pi));
  const steps=p.s.map((x,i)=>{const opt=/\[on request\]/i.test(x);const t=x.replace(/\s*\[on request\]\s*/gi,' ').trim();const last=i===p.s.length-1;return `<li class="nd${opt?' opt':''}${last?' last':''}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="tx">${esc(t)}</span>${opt?'<em>オプション</em>':''}</li>`;}).join('');
- $('proc').innerHTML=`<div class="badges"><span>専門家主導</span>${p.human===false?'':'<span>100%人の手で</span>'}</div><div class="pre2"><b>事前</b>${p.pre.map(x=>`<span class="pc">${esc(preShort(x))}</span>`).join('')}</div><ol class="steps2">${steps}</ol><div class="pnotes">${p.docs?`<span>${esc(p.docs)} はご要望時に発行</span>`:''}${p.extra?`<span>${esc(p.extra)}</span>`:''}</div>`;};
+ $('proc').innerHTML=`<div class="badges"><span>専門家主導</span>${p.human===false?'':'<span>100%人の手で</span>'}</div><div class="pre2"><b>事前</b>${p.pre.map(x=>`<span class="pc">${esc(preShort(x))}</span>`).join('')}</div><ol class="steps2">${steps}</ol><div class="pnotes">${p.docs?`<span>${esc(p.docs)}はご要望時に発行</span>`:''}${p.extra?`<span>${esc(p.extra)}</span>`:''}</div>`;};
 $('tabs').innerHTML=P.map((p,i)=>`<button type="button" role="tab" data-i="${i}">${esc(p.n)}</button>`).join('');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pi=+b.dataset.i;drawP();});
 $('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;pi=(pi+(e.key==='ArrowRight'?1:P.length-1))%P.length;drawP();$('tabs').children[pi].focus();});
@@ -1290,7 +1290,7 @@ $('lq').addEventListener('input',e=>{const q=e.target.value.trim();let n=0;
 
 const press=[
  ['内外経済TV','Gem Company、多言語翻訳サービスを分社化・専門特化'],
- ['デイリーセキュ','Gem Company、多言語サービスを刷新　最大95言語に対応'],
+ ['デイリーセキュ','Gem Company、多言語サービスを刷新、最大95言語に対応'],
  ['デイリーセキュ','Gem Company：通訳・文書・ナレーションを24時間体制で請け負う代行会社'],
  ['ニューストゥデイ','文書代行のGem Company、ビジネス・学術サービスを24時間運営'],
  ['内外経済TV','Gem Company、売上の一部を毎月UNHCRへ寄付'],

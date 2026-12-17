@@ -65,13 +65,12 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .langsw>*{font:700 12px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.05em;padding:7px 9px;border-radius:999px;color:var(--mut);text-decoration:none;white-space:nowrap}
 .langsw a:hover,.langsw a:focus-visible{color:var(--ink);background:var(--bg2);outline:none}
 .langsw .on{background:var(--or);color:#fff}
-.langsw .soon{opacity:.42;cursor:default}
 @media(max-width:700px){.langsw{margin-left:auto;order:1;padding:1px}.langsw>*{padding:6px 7px;font-size:11px}.links{order:2}}
 </style>
   <div class="links">
     <a href="#about">Services</a><a href="#why">Localization</a><a href="#performance">Performance</a><a href="#history">History</a><a href="#procedure">Process</a><a href="#languages">Languages</a><a href="#price">Rate card</a><a href="#press">Press</a><a href="#work">Work & samples</a><a href="#clients">Clients</a>
   </div>
-  <div class="langsw" role="group" aria-label="Language"><span class="soon" title="Korean edition">KR</span><span class="on">EN</span><span class="soon" title="Opening soon">JP</span><span class="soon" title="Opening soon">CN</span><span class="soon" title="Opening soon">ES</span></div>
+  <div class="langsw" role="group" aria-label="Language"><span class="soon" title="Korean edition">KR</span><span class="on">EN</span></div>
 </div></nav>
 
 <style>
@@ -1424,5 +1423,111 @@ let rt;const roS=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(drawAll,
 .v-black .cta .btn,.v-white .cta .btn{background:#fff;color:#c4520a}
 </style>
 
+<style>
+/* ---------- mobile typography (English editions) ---------- */
+@media(max-width:768px){
+  body{font-size:15px;line-height:1.62;overflow-wrap:normal;word-break:normal;hyphens:none;-webkit-hyphens:none}
+  h2{font-size:clamp(22px,6.1vw,29px);line-height:1.16;letter-spacing:-.015em}
+  .lead{font-size:14.5px;line-height:1.62;margin-bottom:24px}
+  .band{padding:clamp(34px,7vw,52px) max(5vw,16px)}
+  .hero{min-height:auto;padding:clamp(38px,7vh,68px) 16px 0}
+  .hero .top{font-size:13.5px;margin-bottom:14px}
+  .hero .slo{font-size:15.5px}
+  .hero .sub{font-size:14px;line-height:1.58}
+  .hero .sub br{display:none}
+  .hero .cue{display:none}
+  .hero .hin{padding-bottom:22px}
+  .lring{display:none}
+  .lstage{cursor:default}
+  .hero h1 img{width:min(74vw,380px)}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;justify-items:stretch;max-width:360px;margin-inline:auto}
+  .btn{font-size:13.5px;padding:12px 14px;white-space:nowrap;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .btn.k{grid-column:1/-1;order:2}
+  .btns .btn:not(.k){order:1}
+  .stats .wrap{gap:20px 14px}
+  .st b{font-size:clamp(28px,7.8vw,34px)}
+  .st span{font-size:12.5px;line-height:1.45}
+  .pvf h2{font-size:17px}
+  .pvf .pl{font-size:13px}
+  .pvf .pn{font-size:clamp(24px,6.8vw,30px)}
+  .pvf .ps{font-size:13.5px}
+  .pvf li{font-size:13px}
+  .pvf li span{font-size:12.5px}
+  .wyeb b{font-size:11px}
+  .wy h2{font-size:clamp(18px,5vw,22px);line-height:1.42}
+  .wyc h3{font-size:16.5px}
+  .wyc p:last-child{font-size:13.5px}
+  .wyn{font-size:11px}
+  .kick{font-size:12px;padding:5px 11px}
+  .sc{padding:18px 18px;grid-template-columns:52px minmax(0,1fr);gap:12px}
+  .sc h3{font-size:16.5px;padding-right:44px}
+  .sc .en{font-size:11.5px}
+  .sc li{font-size:12.5px}
+  .onep-card{padding:20px 18px}
+  .onep-card h3{font-size:16.5px}
+  .onep-list li{font-size:13.5px}
+  .onep-foot{font-size:12.5px}
+  .onep-g b{font-size:18px}
+  .onep-g p{font-size:13.5px}
+  .llayer{font-size:clamp(21px,7vw,32px);line-height:1.2}
+  .lstage{min-height:clamp(110px,30vw,170px);--r:clamp(48px,12vw,80px)}
+  .lchips button{font-size:12px;min-height:34px;padding:0 10px}
+  .lhint{font-size:12px}
+  .scard{padding:18px 16px}
+  .scard .sunder p{font-size:15px}
+  .scard.big .sunder p{font-size:clamp(32px,10vw,44px)}
+  .stag{font-size:12px}
+  .ssrc{font-size:13.5px}
+  .swhy{font-size:13px}
+  .wcase{padding:18px}
+  .wcase b{font-size:15.5px}
+  .wcase span{font-size:13.5px}
+  .pl b,.plc b{font-size:14.5px}
+  .plc{padding:16px}
+  .tl li{font-size:13px;grid-template-columns:4.1em minmax(0,1fr);gap:8px}
+  .tl time{font-size:12.5px}
+  .hcount{font-size:13px}
+  .yrs button{font-size:13px;min-height:38px;padding:0 12px}
+  .tabs button{font-size:13px;padding:0 12px;min-height:38px}
+  .pre2{padding:12px 14px;gap:8px}
+  .pre2 .pc{font-size:12.5px;padding:6px 10px}
+  .steps2{grid-template-columns:1fr;gap:14px}
+  .nd .tx{font-size:13px}
+  .tier{padding:18px}
+  .tier h3{font-size:16.5px}
+  .tier li{font-size:12.5px;padding:3px 8px}
+  .search input{min-height:42px;font-size:15px}
+  .pc b{font-size:16px}
+  .pc span{font-size:13px}
+  .pnote{font-size:13px;padding:14px 16px}
+  .cta h2{font-size:clamp(22px,6vw,27px)}
+  .cgrp h3{font-size:16px}
+  .cgrp p{font-size:13px}
+  .more span{font-size:12px}
+  footer p{font-size:13px}
+  .qk{font-size:12.5px;min-height:44px;padding:0 13px}
+  .langsw a,.langsw span{padding:6px 9px}
+  .row{font-size:13px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "b b";gap:4px 10px;padding:10px 0}
+  .row>span:first-child{grid-area:n}
+  .row .bar{grid-area:b;height:8px}
+  .row .v{grid-area:v;font-size:13px;white-space:nowrap}
+  .pvf .wrap{padding-inline:max(5vw,16px)}
+  .pf{gap:16px}
+}
+@media(max-width:480px){
+  h2{font-size:clamp(20px,6.4vw,25px)}
+  .hero .top{font-size:12.5px}
+  .hero .slo{font-size:14.5px}
+  .hero .sub{font-size:13px}
+  .btn{font-size:12.5px;padding:11px 14px}
+  .st b{font-size:clamp(25px,7.4vw,30px)}
+  .st span{font-size:12px}
+  .pvf .pn{font-size:clamp(22px,6.6vw,27px)}
+  .llayer{font-size:clamp(19px,6.6vw,27px)}
+  .tl{columns:1}
+  .wcase b,.plc b{font-size:14.5px}
+  .qk{font-size:12px}
+}
+</style>
 </body>
 </html>

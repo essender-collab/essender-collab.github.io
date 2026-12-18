@@ -69,7 +69,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:700px){.langsw{margin-left:auto;order:1;padding:1px}.langsw>*{padding:6px 7px;font-size:11px}.links{order:2}}
 </style>
   <div class="links">
-    <a href="#about">服務</a><a href="#why">本地化</a><a href="#performance">業績</a><a href="#history">發展歷程</a><a href="#procedure">流程</a><a href="#languages">語種</a><a href="#price">報價</a><a href="#press">媒體報導</a><a href="#work">作品與案例</a><a href="#clients">客戶</a>
+    <span class="lrow"><a href="#about">服務</a><a href="#why">本地化</a><a href="#performance">業績</a><a href="#history">發展歷程</a><a href="#procedure">流程</a></span>
+    <span class="lrow"><a href="#languages">語種</a><a href="#price">報價</a><a href="#press">媒體報導</a><a href="#work">作品與案例</a><a href="#clients">客戶</a></span>
   </div>
   <div class="langsw" role="group" aria-label="語言"><a href="../../en/clean/">EN</a><a href="../../zh-cn/clean/">CN</a><a class="on" href="../" aria-current="page">TW</a></div>
 </div></nav>
@@ -1536,6 +1537,24 @@ h1,h2,h3,.hero h1,.st b,.tier h3,.wcase b,.sc h3{letter-spacing:0}
 .lead,p,li,span,small{letter-spacing:0}
 .langsw>*{letter-spacing:.02em}
 @media(max-width:700px){.langsw>*{padding:6px 6px;font-size:10.5px}}
+</style>
+
+<style id="mobfix-20261218">
+/* ── mobile nav + hero fix (2026-12-18) ───────────────────────────── */
+.links .lrow{display:contents}
+@media(max-width:700px){
+  .nav .wrap{flex-wrap:wrap;gap:2px 8px;padding:8px 16px 6px}
+  .langsw{margin-left:auto;order:1;padding:1px}
+  .langsw a{padding:6px 7px;font-size:11px;letter-spacing:.02em}
+  .links{order:2;width:100%;margin-left:0;display:flex;flex-direction:column;gap:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .links .lrow{display:flex;justify-content:space-between;align-items:center;width:100%}
+  .links a{flex:none;font-size:13px;line-height:1.25;padding:9px 2px;white-space:nowrap;text-align:center}
+  .hero .top{text-wrap:balance}
+  html{scroll-padding-top:120px}
+}
+@media(max-width:380px){.links a{font-size:12px}.logo img{height:20px}.langsw a{padding:5px 6px}}
+
+@media(max-width:700px){ .hero .sub br{display:inline} }
 </style>
 </body>
 </html>

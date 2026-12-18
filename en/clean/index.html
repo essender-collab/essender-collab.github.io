@@ -68,7 +68,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:700px){.langsw{margin-left:auto;order:1;padding:1px}.langsw>*{padding:6px 7px;font-size:11px}.links{order:2}}
 </style>
   <div class="links">
-    <a href="#about">Services</a><a href="#why">Localization</a><a href="#performance">Performance</a><a href="#history">History</a><a href="#procedure">Process</a><a href="#languages">Languages</a><a href="#price">Rate card</a><a href="#press">Press</a><a href="#work">Work & samples</a><a href="#clients">Clients</a>
+    <span class="lrow"><a href="#about">Services</a><a href="#why">Localization</a><a href="#performance">Performance</a><a href="#history">History</a><a href="#procedure">Process</a></span>
+    <span class="lrow"><a href="#languages">Languages</a><a href="#price">Rate card</a><a href="#press">Press</a><a href="#work">Work & samples</a><a href="#clients">Clients</a></span>
   </div>
   <div class="langsw" role="group" aria-label="Language"><a class="on" href="../" aria-current="page">EN</a><a href="../../zh-cn/clean/">CN</a><a href="../../zh-tw/clean/">TW</a></div>
 </div></nav>
@@ -1526,6 +1527,22 @@ let rt;const roS=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(drawAll,
   .wcase b,.plc b{font-size:14.5px}
   .qk{font-size:12px}
 }
+</style>
+
+<style id="mobfix-20261218">
+/* ── mobile nav + hero fix (2026-12-18) ───────────────────────────── */
+.links .lrow{display:contents}
+@media(max-width:700px){
+  .nav .wrap{flex-wrap:wrap;gap:2px 8px;padding:8px 16px 6px}
+  .langsw{margin-left:auto;order:1;padding:1px}
+  .langsw a{padding:6px 7px;font-size:11px;letter-spacing:.02em}
+  .links{order:2;width:100%;margin-left:0;display:flex;flex-direction:column;gap:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .links .lrow{display:flex;justify-content:space-between;align-items:center;width:100%}
+  .links a{flex:none;font-size:13px;line-height:1.25;padding:9px 2px;white-space:nowrap;text-align:center}
+  .hero .top{text-wrap:balance}
+  html{scroll-padding-top:120px}
+}
+@media(max-width:380px){.links a{font-size:12px}.logo img{height:20px}.langsw a{padding:5px 6px}}
 </style>
 </body>
 </html>

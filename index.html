@@ -1030,7 +1030,7 @@ body.v-black{color-scheme:dark;--bg:#000;--bg2:#0b0b0b;--card:#141414;--ink:#f5f
 2024.12|아리랑 마을 조성사업 백서 내용 제작 및 책자 디자인
 2025.01|K-에듀 전라남도 교육청 베트남어,몽골어 성우 녹음
 2025.01|전라도교육청 한국어 교재 번역 및 소리펜,톡톡펜 녹음 및 현지화 [7개 국어]
-2025.02|윌딘, (주)에센더 신규 런칭
+2025.02|(주)에센더 법인 설립
 2025.02|(주)크라우드웍스 MBTI 관련 다국어 현지화 번역 작업
 2025.02|티핏 클래스 12종 화장품 태국어 번역 및 PSD 작업
 2025.03|서울과기대 LUPIC사업단 페루국립공대 사이버보안학과 강의영상 SRT 번역 및 영상작업
@@ -1171,7 +1171,8 @@ $('svc').innerHTML=svc.map(([n,t,l],i)=>`<div class="sc"><div class="n">${n}</di
 const bars=(rows,unit)=>{const m=Math.max(...rows.map(r=>r[1]));return rows.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="bar"><i style="width:${Math.max(1.5,v/m*100)}%"></i></div><span class="v">${v.toLocaleString('ko-KR')}${unit}</span></div>`).join('')};
 $('amt').innerHTML=bars([['크몽',450235297],['재능넷',110728126],['재능아지트',34399565],['크레벅스',1928000]],'원');
 $('cnt').innerHTML=bars([['크몽',2076],['재능넷',1522],['재능아지트',271],['Fiverr',8]],'건');
-$('plat').innerHTML=[['크몽','https://kmong.com/@%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%EC%97%90%EC%84%BC%EB%8D%94'],['재능넷','https://www.jaenung.net/@GemCompany'],['숨고','https://soomgo.com/profile/users/479161'],['재능아지트','https://www.skillagit.com/customer/notice_view.php'],['크레벅스','https://crebugs.com/profile/5380'],['Fiverr','https://www.fiverr.com/gemcom_seller'],['오투잡·사람인긱','https://www.saramingig.co.kr/powersellers/71']].map(([n,u])=>`<a href="${esc(u)}">${esc(n)} ↗</a>`).join('');
+const PCERT={"재능넷":[{"full": "assets/cert/jaenung-grade1-full.jpg", "cap": "재능넷 재능인 인증서 1급 · 인증번호 2024-03-0029", "alt": "재능넷 재능인 인증서 1급 · 인증번호 2024-03-0029"}, {"full": "assets/cert/jaenungnet-notice.jpg", "cap": "재능넷 공식 공지 · 재능인 인증서 1급 여섯 번째 달성자 (2022.07.15)", "alt": "재능넷 공식 공지 · 재능인 인증서 1급 여섯 번째 달성자 (2022.07.15)"}, {"full": "assets/cert/jaenungnet-operator-note.jpg", "cap": "재능넷 운영자 안내 · 재능인 인증서 1급 달성 축하 및 상금 안내", "alt": "재능넷 운영자 안내 · 재능인 인증서 1급 달성 축하 및 상금 안내"}],"재능아지트":[{"full": "assets/cert/jaenungagit-interview.jpg", "cap": "재능아지트 피플아지트 공식 인터뷰 · 2023.03.17", "alt": "재능아지트 피플아지트 공식 인터뷰 · 2023.03.17"}],"오투잡·사람인긱":[{"full": "assets/cert/o2job-special-seller.jpg", "cap": "오투잡 스페셜셀러 · 번역·나레이션·문서작업 부문", "alt": "오투잡 스페셜셀러 · 번역·나레이션·문서작업 부문"}, {"full": "assets/cert/o2job-interview-1.jpg", "cap": "오투잡 스페셜셀러 인터뷰 (1/4) · 2019", "alt": "오투잡 스페셜셀러 인터뷰 (1/4) · 2019"}, {"full": "assets/cert/o2job-interview-2.jpg", "cap": "오투잡 스페셜셀러 인터뷰 (2/4) · 2019", "alt": "오투잡 스페셜셀러 인터뷰 (2/4) · 2019"}, {"full": "assets/cert/o2job-interview-3.jpg", "cap": "오투잡 스페셜셀러 인터뷰 (3/4) · 2019", "alt": "오투잡 스페셜셀러 인터뷰 (3/4) · 2019"}, {"full": "assets/cert/o2job-interview-4.jpg", "cap": "오투잡 스페셜셀러 인터뷰 (4/4) · 2019", "alt": "오투잡 스페셜셀러 인터뷰 (4/4) · 2019"}]};
+$('plat').innerHTML=[['크몽','https://kmong.com/@%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%EC%97%90%EC%84%BC%EB%8D%94'],['재능넷','https://www.jaenung.net/@GemCompany'],['숨고','https://soomgo.com/profile/users/479161'],['재능아지트','https://www.skillagit.com/customer/notice_view.php'],['크레벅스','https://crebugs.com/profile/5380'],['Fiverr','https://www.fiverr.com/gemcom_seller'],['오투잡·사람인긱','https://www.saramingig.co.kr/powersellers/71']].map(([n,u])=>PCERT[n]?`<button type="button" class="platbtn" data-imgs="${esc(JSON.stringify(PCERT[n]))}" aria-haspopup="dialog">${esc(n)} <span class="pbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>${esc('인증 보기')}</span></button>`:`<a href="${esc(u)}">${esc(n)} ↗</a>`).join('');
 
 const RMh=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const H=$('hdata').textContent.trim().split('\n').map(l=>{const [d,t]=l.split('|');return {d:d.trim(),y:d.slice(0,4),t:t.trim()}}).map((h,i)=>(h.i=i,h)).sort((a,b)=>b.y.localeCompare(a.y)||a.d.localeCompare(b.d)||a.i-b.i);
@@ -1450,5 +1451,62 @@ let rt;const roS=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(drawAll,
 })();
 </script>
 
+
+<style id="certs-20261219">
+/* ── platform credentials: chips + lightbox gallery (2026-12-19) ── */
+.plat button{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 16px;border:1px solid var(--or);border-radius:12px;background:color-mix(in srgb,var(--or) 9%,var(--card));color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:zoom-in;appearance:none;-webkit-appearance:none}
+.plat button:hover{border-color:var(--or);color:var(--or2)}
+.plat button:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.certbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.certchip{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 16px;border:1px solid var(--or);border-radius:12px;background:color-mix(in srgb,var(--or) 9%,var(--card));color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:zoom-in;appearance:none;-webkit-appearance:none;text-align:start}
+.certchip:hover{border-color:var(--or);color:var(--or2)}
+.certchip:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.pbadge{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:11px;line-height:1;letter-spacing:.02em;color:#fff;background:var(--or);border-radius:999px;padding:5px 8px;white-space:nowrap}
+.pbadge svg{width:10px;height:10px;display:block;flex:none}
+.clb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(14px,4vw,44px);background:rgba(12,9,7,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.clb[hidden]{display:none}
+.clb-box{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
+.clb-box img{display:block;max-width:min(94vw,1180px);max-height:78vh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.55);cursor:zoom-in}
+.clb.zoomed .clb-box{overflow:auto;max-height:84vh}
+.clb.zoomed .clb-box img{max-height:none;max-width:none;cursor:zoom-out}
+.clb-cap{margin:0;color:#fff;font-size:14px;line-height:1.5;text-align:center;max-width:62ch;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.clb-cap[hidden]{display:none}
+.clb-nav{display:flex;align-items:center;gap:14px;color:#fff;font-weight:700;font-size:13px}
+.clb-nav[hidden]{display:none}
+.clb-nav button{width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,16,13,.72);color:#fff;cursor:pointer;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.clb-nav button:hover,.clb-nav button:focus-visible{background:#fff;color:#111}
+.clb-nav button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.clb-x{position:absolute;top:max(env(safe-area-inset-top,0px),14px);inset-inline-end:max(env(safe-area-inset-right,0px),14px);width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,16,13,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.clb-x:hover,.clb-x:focus-visible{background:#fff;color:#111}
+.clb-x:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.clb-x svg{width:20px;height:20px;display:block}
+</style>
+<div class="clb" id="certlb" role="dialog" aria-modal="true" aria-labelledby="certlbcap" hidden>
+  <button type="button" class="clb-x" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <figure class="clb-box"><img id="certlbimg" alt=""><figcaption class="clb-cap" id="certlbcap"></figcaption>
+    <div class="clb-nav" id="certlbnav" hidden><button type="button" class="clb-prev" aria-label="이전">‹</button><span id="certlbnum"></span><button type="button" class="clb-next" aria-label="다음">›</button></div>
+  </figure>
+</div>
+<script id="certlb-js">
+(function(){
+  var lb=document.getElementById('certlb'); if(!lb) return;
+  var img=document.getElementById('certlbimg'), cap=document.getElementById('certlbcap'), x=lb.querySelector('.clb-x'), nav=document.getElementById('certlbnav'), num=document.getElementById('certlbnum'), prev=lb.querySelector('.clb-prev'), next=lb.querySelector('.clb-next');
+  var items=[], idx=0, last=null;
+  function render(){ var it=items[idx]||{}; img.src=it.full||''; img.alt=it.alt||''; cap.textContent=it.cap||''; cap.hidden=!it.cap; nav.hidden=items.length<2; num.textContent=(idx+1)+' / '+items.length; }
+  function open(b){
+    var raw=b.getAttribute('data-imgs');
+    if(raw){ try{ items=JSON.parse(raw); }catch(e){ items=[]; } } else { items=[{full:b.getAttribute('data-full')||'', cap:b.getAttribute('data-cap')||'', alt:b.getAttribute('data-alt')||''}]; }
+    idx=0; render(); lb.classList.remove('zoomed'); lb.hidden=false; document.documentElement.style.overflow='hidden'; last=b; x.focus();
+  }
+  function close(){ lb.hidden=true; document.documentElement.style.overflow=''; if(last){last.focus();last=null;} }
+  function step(d2){ if(items.length<2) return; idx=(idx+d2+items.length)%items.length; lb.classList.remove('zoomed'); render(); }
+  var list=document.querySelectorAll('button[data-imgs],button[data-full]');
+  for(var i=0;i<list.length;i++){ list[i].addEventListener('click', function(){ open(this); }); }
+  img.addEventListener('click', function(){ lb.classList.toggle('zoomed'); });
+  x.addEventListener('click', close); prev.addEventListener('click', function(){ step(-1); }); next.addEventListener('click', function(){ step(1); });
+  lb.addEventListener('click', function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown', function(e){ if(lb.hidden) return; if(e.key==='Escape'){ close(); return; } if(e.key==='ArrowRight'){ step(1); return; } if(e.key==='ArrowLeft'){ step(-1); return; } if(e.key==='Tab'){ e.preventDefault(); x.focus(); } });
+})();
+</script>
 </body>
 </html>

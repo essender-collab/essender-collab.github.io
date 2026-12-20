@@ -1711,7 +1711,8 @@ html.qm-open{overflow:hidden}
   var form=document.getElementById('qmForm'), toast=document.getElementById('quoteToast');
   var lastFocus=null, tt=null, busy=false;
   var EMAIL='essender@essender.kr';
-  var ENDPOINT='https://formsubmit.co/ajax/essender@essender.kr';
+  var ENDPOINT='https://api.web3forms.com/submit';
+  var W3KEY='3ea01a72-206b-40e9-b9ab-a5fda1517e9b';
 
   function showToast(msg, err){
     if(!toast) return;
@@ -1800,23 +1801,24 @@ html.qm-open{overflow:hidden}
       var body=(document.getElementById('qmBody').value||'').trim();
       var btn=document.getElementById('qmSend');
       busy=true; if(btn) btn.disabled=true;
-      // FormData + Accept only -> CORS simple request (no preflight OPTIONS)
-      var fd=new FormData();
-      fd.append('_subject','[에센더 간편 견적 문의] ' + name);
-      fd.append('_template','table');
-      fd.append('_captcha','false');
-      fd.append('성함/회사명', name);
-      fd.append('연락처/회신 이메일', contact);
-      fd.append('희망 서비스/언어', topic || '(미기재)');
-      fd.append('문의 내용', body);
-      fd.append('접수 페이지', 'https://essender.kr/');
-      if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) fd.append('_replyto', contact);
+      // Web3Forms static form endpoint (access key is a public client-side key)
+      var payload={
+        access_key:W3KEY,
+        subject:'[에센더 간편 견적 문의] ' + name,
+        from_name:'에센더 홈페이지 견적 문의',
+        '성함/회사명':name,
+        '연락처/회신 이메일':contact,
+        '희망 서비스/언어':topic || '(미기재)',
+        '문의 내용':body,
+        '접수 페이지':'https://essender.kr/'
+      };
+      if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.replyto=contact;
       var ctl=null, tm=null;
       try{ ctl=new AbortController(); tm=setTimeout(function(){ ctl.abort(); }, 25000); }catch(err){}
       fetch(ENDPOINT, {
         method:'POST',
-        headers:{'Accept':'application/json'},
-        body:fd,
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload),
         signal: ctl?ctl.signal:undefined
       }).then(function(r){
         return r.text().then(function(t){
@@ -1825,7 +1827,7 @@ html.qm-open{overflow:hidden}
         });
       }).then(function(res){
         var d=res.d||{};
-        if(String(d.success)==='true'){
+        if(res.ok && (d.success===true || String(d.success)==='true')){
           showToast('견적 문의가 접수되었습니다. 빠르게 회신드리겠습니다.');
           form.reset();
           closeModal();

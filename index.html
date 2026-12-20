@@ -1800,23 +1800,23 @@ html.qm-open{overflow:hidden}
       var body=(document.getElementById('qmBody').value||'').trim();
       var btn=document.getElementById('qmSend');
       busy=true; if(btn) btn.disabled=true;
-      var payload={
-        _subject:'[에센더 간편 견적 문의] ' + name,
-        _template:'table',
-        _captcha:'false',
-        '성함/회사명':name,
-        '연락처/회신 이메일':contact,
-        '희망 서비스/언어':topic || '(미기재)',
-        '문의 내용':body,
-        '접수 페이지':'https://essender.kr/'
-      };
-      if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload._replyto=contact;
+      // FormData + Accept only -> CORS simple request (no preflight OPTIONS)
+      var fd=new FormData();
+      fd.append('_subject','[에센더 간편 견적 문의] ' + name);
+      fd.append('_template','table');
+      fd.append('_captcha','false');
+      fd.append('성함/회사명', name);
+      fd.append('연락처/회신 이메일', contact);
+      fd.append('희망 서비스/언어', topic || '(미기재)');
+      fd.append('문의 내용', body);
+      fd.append('접수 페이지', 'https://essender.kr/');
+      if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) fd.append('_replyto', contact);
       var ctl=null, tm=null;
       try{ ctl=new AbortController(); tm=setTimeout(function(){ ctl.abort(); }, 25000); }catch(err){}
       fetch(ENDPOINT, {
         method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(payload),
+        headers:{'Accept':'application/json'},
+        body:fd,
         signal: ctl?ctl.signal:undefined
       }).then(function(r){
         return r.text().then(function(t){

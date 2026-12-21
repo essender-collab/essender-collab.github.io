@@ -134,7 +134,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
       <a class="btn k" href="https://open.kakao.com/o/sbeLH7Xd" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-5.5 0-10 3.4-10 7.6 0 2.7 1.7 5.1 4.3 6.5-.2.9-.8 2.4-.9 2.8-.1.4.2.5.5.3.4-.2 2.5-1.7 3.4-2.3.9.1 1.8.2 2.7.2 5.5 0 10-3.4 10-7.6s-4.5-7.5-10-7.5z"/></svg>24H 가장 빠른 문의</a>
     </div>
   </div>
-  <a class="cue" href="#stats" aria-label="아래로 이동"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 9 7 7 7-7"/></svg></a>
+  <a class="cue" href="#kpi" aria-label="아래로 이동"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 9 7 7 7-7"/></svg></a>
 </header>
 <style id="kpibar-20261221">
 .kpibar{position:relative;background:var(--bg2);border-top:2px solid #FF7007;border-bottom:1px solid var(--line);padding:clamp(24px,3.2vw,38px) max(5vw,16px)}
@@ -218,20 +218,6 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <div class="lchips" id="lchips" role="group" aria-label="언어 선택"></div>
   <p class="lhint"><i></i><span class="lall">취급 언어 전체 · 옆으로 밀어서 보기</span>&nbsp;·&nbsp;<span id="lhint">마우스로 문장 위를 스윽 문질러 보세요</span></p>
 </section>
-
-<style>
-.stats{background:#000000;color:#fff}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.st b{display:block;font:800 clamp(34px,5vw,56px)/1 "Inter Tight",Pretendard,sans-serif;color:var(--or)}
-.st span{font-size:15px;opacity:.8}
-@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="stats band" id="stats" style="padding-block:44px" aria-label="주요 수치"><div class="wrap">
-  <div class="st"><b data-to="30" data-suf="억+">30억+</b><span>총 누적 매출</span></div>
-  <div class="st"><b data-to="5000" data-suf="+">5,000+</b><span>총 판매 건수</span></div>
-  <div class="st"><b data-to="76" data-suf="+">76+</b><span>제공 언어</span></div>
-  <div class="st"><b data-to="2017" data-from="2000" data-suf="~" data-raw="1">2017~</b><span>수만 건의 현장 데이터</span></div>
-</div></section>
 
 <style>
 .pvf{background:var(--card);border-block:1px solid var(--line);padding-block:clamp(26px,3.4vw,42px)}
@@ -913,7 +899,6 @@ footer a{color:#fff}
 .v-white .btn{background:var(--or);color:#fff}
 .v-white .btn.o{background:transparent;color:var(--or2);box-shadow:inset 0 0 0 2px var(--or)}
 .v-white .cue{color:var(--or)}
-.v-white .stats{background:var(--bg);color:var(--ink);border-block:1px solid var(--line)}
 .v-white .brand{background:var(--bg2);color:var(--ink)}
 .v-white .cl{background:var(--bg2);color:var(--ink)}
 .v-white .cl h2{color:var(--ink)}.v-white .cl .lead{color:var(--mut)}
@@ -950,7 +935,6 @@ body.v-black{color-scheme:dark;--bg:#000;--bg2:#0b0b0b;--card:#141414;--ink:#f5f
 .v-black .hero .top{color:#f37021}
 .v-black .btn{background:#f37021;color:#fff}
 .v-black .btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
-.v-black .stats{background:#0b0b0b;border-block:1px solid #1f1f1f}
 .v-black .svcband{background:#000}
 .v-black .sc{background:#111}
 .v-black .why,.v-black .hist,.v-black .lang,.v-black .press{background:#0b0b0b}
@@ -1336,7 +1320,6 @@ if(!RM&&'IntersectionObserver'in window){
  // count up
  const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const b=e.target,to=+b.dataset.to,fr=+(b.dataset.from||0),suf=b.dataset.suf||'',raw=b.dataset.raw;const t0=performance.now();
   const step=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(fr+(to-fr)*(1-Math.pow(1-k,3)));b.textContent=(raw?v:v.toLocaleString('ko-KR'))+suf;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}),{threshold:.6});
- document.querySelectorAll('.st b[data-to]').forEach(b=>co.observe(b));
 }else{document.querySelectorAll('.brand p').forEach(p=>p.classList.add('lit'));}
 
 // hero ribbons — smooth flow (2026-12-21: rAF + dt-lerp sway + continuous tapered streaks, no step/pop)

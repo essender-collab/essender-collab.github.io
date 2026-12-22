@@ -565,44 +565,115 @@ h3.lb{font-size:18px;margin:0 0 14px}
 .onep-q{margin:26px 0 0;font-size:clamp(17px,1.8vw,20px);font-weight:700;line-height:1.6;letter-spacing:-.01em}
 @media(max-width:820px){.onep-grid,.onep-gain{grid-template-columns:1fr}}
 </style>
+<style>
+/* B, C, D 도식 (2026-12-22) */
+.dg-pre{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 18px}
+.dg-lb{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--or);border-radius:6px;padding:3px 8px}
+.dg-pc{font-size:13px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px dashed color-mix(in srgb,var(--or) 42%,var(--line));border-radius:999px;padding:6px 11px}
+.dg-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.dg-st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px}
+.dg-st h4{margin:8px 0 6px;font-size:15.5px;line-height:1.4;color:var(--ink);letter-spacing:-.01em}
+.dg-st p{margin:0;font-size:13px;color:var(--mut);line-height:1.5}
+.dg-n{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--or2)}
+.dg-opt{display:inline-block;margin-top:9px;font-size:11px;font-weight:700;color:#141210;background:#ffcf9e;border-radius:5px;padding:2px 6px}
+.dg-dot{position:absolute;left:16px;top:-1px;width:26px;height:3px;border-radius:3px;background:var(--or)}
+.dg-st:not(:last-child):not(:nth-child(5n))::after{content:"";position:absolute;top:50%;right:-10px;width:7px;height:7px;margin-top:-4px;border-top:2px solid var(--or);border-right:2px solid var(--or);transform:rotate(45deg)}
+[dir=rtl] .dg-st:not(:last-child):not(:nth-child(5n))::after{right:auto;left:-10px;border-top:0;border-right:0;border-bottom:2px solid var(--or);border-left:2px solid var(--or)}
+.dg-frow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.dg-chip{font-size:13px;font-weight:600;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.dg-chip b{color:var(--or2)}
+.dg-chip.dg-dark{background:color-mix(in srgb,var(--or) 14%,transparent);border-color:color-mix(in srgb,var(--or) 45%,var(--line))}
+.dg-note{margin:12px 0 0;font-size:13px;color:var(--mut)}
+.dg-cmp2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-top:8px}
+.dg-col{border-radius:20px;padding:22px 20px;border:1px solid var(--line);background:var(--card)}
+.dg-col.dg-bad{background:var(--bg2)}
+.dg-col.dg-good{border-color:var(--or);background:linear-gradient(180deg,color-mix(in srgb,var(--or) 13%,var(--card)),var(--card));box-shadow:0 18px 46px rgba(243,112,33,.12)}
+.dg-ch{display:flex;align-items:center;gap:9px;margin-bottom:6px;flex-wrap:wrap}
+.dg-ch .dg-m{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;font-weight:800;font-size:14px;flex:none}
+.dg-bad .dg-m{background:rgba(239,107,107,.2);color:#ff9d92}
+.dg-good .dg-m{background:var(--or);color:#fff}
+.dg-ch h4{margin:0;font-size:17px;color:var(--ink)}
+.dg-ch small{font-size:12px;color:var(--mut);font-weight:600}
+.dg-who{margin:0 0 16px;font-size:13.5px;color:var(--mut)}
+.dg-vendors,.dg-teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.dg-vendors li{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 4px}
+.dg-teams li{text-align:center;font-size:12.5px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--or) 16%,transparent);border:1px solid color-mix(in srgb,var(--or) 50%,var(--line));border-radius:10px;padding:9px 4px}
+.dg-backforths{position:relative;min-height:26px;margin:0 0 14px;display:grid;place-items:center}
+.dg-backforths::before,.dg-backforths::after{content:"";position:absolute;left:4%;right:4%;height:1px;background:repeating-linear-gradient(90deg,#7a4a2e 0 5px,transparent 5px 10px)}
+.dg-backforths::before{top:5px}.dg-backforths::after{bottom:5px}
+.dg-backforths b{position:relative;font-size:11px;font-weight:800;color:#ffb083;background:var(--bg2);border:1px solid #5a3a26;border-radius:999px;padding:2px 8px;text-align:center;line-height:1.25}
+.dg-oneline{position:relative;min-height:24px;margin:0 0 14px;display:grid;place-items:center}
+.dg-oneline::before{content:"";position:absolute;left:3%;right:3%;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,var(--or),#ffb06b,var(--or))}
+.dg-oneline b{position:relative;font-size:11px;font-weight:800;color:#141210;background:#ffcf9e;border-radius:999px;padding:2px 9px;text-align:center;line-height:1.25}
+.dg-risks,.dg-gains{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dg-risks li,.dg-gains li{font-size:13.5px;line-height:1.5;color:var(--ink);display:grid;grid-template-columns:16px 1fr;gap:8px}
+.dg-risks li i{color:#ff9d92;font-style:normal;font-weight:800}
+.dg-gains li i{color:var(--or2);font-style:normal;font-weight:800}
+.dg-res{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.dg-res span{font-size:12.5px;font-weight:700;color:#ffc9bd;background:rgba(239,107,107,.12);border:1px solid rgba(239,107,107,.38);border-radius:8px;padding:4px 9px}
+.dg-res.dg-good span{color:var(--or2);background:color-mix(in srgb,var(--or) 14%,transparent);border-color:color-mix(in srgb,var(--or) 45%,var(--line))}
+.dg-tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);margin:24px 0 0}
+.dg-tbl th,.dg-tbl td{padding:13px 14px;text-align:start;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
+.dg-tbl thead th{font-size:13px;letter-spacing:.02em;background:var(--bg2);color:var(--ink)}
+.dg-tbl thead th.dg-c1{width:22%}
+.dg-tbl thead th.dg-c2{width:39%;color:var(--mut)}
+.dg-tbl thead th.dg-c3{width:39%;color:var(--or2);background:color-mix(in srgb,var(--or) 15%,var(--bg2))}
+.dg-tbl tbody th{font-weight:700;color:var(--ink);background:var(--bg2);width:22%}
+.dg-tbl tbody tr:last-child td,.dg-tbl tbody tr:last-child th{border-bottom:0}
+.dg-tbl td.dg-no{color:var(--mut)}
+.dg-tbl td.dg-yes{color:var(--ink);background:color-mix(in srgb,var(--or) 8%,transparent)}
+.dg-bdg{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px;margin-inline-end:6px;vertical-align:1px}
+.dg-bdg.dg-x{color:#ffb0a6;background:rgba(239,107,107,.14);border:1px solid rgba(239,107,107,.35)}
+.dg-bdg.dg-o{color:#141210;background:#ffb473;border:1px solid #ffb473}
+@media(max-width:1080px){
+ .dg-flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+ .dg-st:not(:last-child):not(:nth-child(5n))::after{display:none}
+}
+@media(max-width:760px){
+ .dg-flow{grid-template-columns:1fr 1fr}
+ .dg-cmp2{grid-template-columns:1fr}
+ .dg-tbl thead{display:none}
+ .dg-tbl,.dg-tbl tbody,.dg-tbl tr,.dg-tbl td,.dg-tbl th{display:block;width:100%}
+ .dg-tbl{border-radius:14px}
+ .dg-tbl tr{border-bottom:1px solid var(--line);padding:12px 14px}
+ .dg-tbl tbody tr:last-child{border-bottom:0}
+ .dg-tbl tbody th{background:transparent;padding:0 0 6px;font-size:14.5px;color:var(--or2);width:100%}
+ .dg-tbl td{padding:0 0 8px;font-size:13.5px}
+ .dg-tbl td:last-child{padding-bottom:0}
+ .dg-tbl td::before{content:attr(data-l);display:block;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--mut);margin-bottom:3px}
+ .dg-tbl td.dg-yes{background:transparent;border-inline-start:2px solid var(--or);padding-inline-start:10px;margin-top:2px}
+}
+@media(max-width:520px){
+ .dg-flow{grid-template-columns:1fr 1fr;row-gap:12px}
+ .dg-st{padding:15px 13px 13px}
+ .dg-st h4{font-size:14.5px}
+ .dg-st p{font-size:12.5px}
+ .dg-vendors,.dg-teams{gap:6px}
+ .dg-vendors li,.dg-teams li{font-size:11.5px;padding:8px 2px}
+}
+</style>
+
 <section class="band onep" id="oneshop"><div class="wrap">
   <span class="kick">一站式：为什么只找一家</span>
   <h2>拆分给多家，往返次数就会成倍增加；集中在一家，标准只有一个。</h2>
-  <p class="lead">翻译在一家、DTP 在另一家、字幕又在第三家。分工看似干净，可临近交付时，总有人要重新调整段落、字体和字幕长度。这一趟往返既拖慢工期，也推高成本。</p>
-  <div class="onep-grid">
-    <article class="onep-card split">
-      <span class="onep-tag">拆分给多家</span>
-      <h3>三套标准各自走样</h3>
-      <ul class="onep-list">
-        <li><b>段落与换行</b>翻译跟随原文分段，DTP 按版面重新断行，被打断的每一句又要回头问译者。</li>
-        <li><b>字体与版面</b>一换语言，文字长短就变，表格跟着溢出；为塞进版面而删掉的文字，又得退回去重译。</li>
-        <li><b>影像与字幕</b>台词改一句，字幕长度和停留时间全部重算，翻译团队与影像团队互相等对方的文件。</li>
-      </ul>
-      <p class="onep-foot">确认邮件和修改请求在供应商之间再多走一趟，每一趟都推后交付日期，并变成计费的返工。</p>
-    </article>
-    <article class="onep-card single">
-      <span class="onep-tag">与 ESSENDER 合作</span>
-      <h3>从一开始就是同一套标准</h3>
-      <ul class="onep-list">
-        <li><b>一家公司，三支团队</b>翻译、DTP 与字幕团队同属一家公司。</li>
-        <li><b>统一的交付标准</b>三支团队按启动时定下的标准作业，中途不会走样。</li>
-        <li><b>不需要返工的完成度</b>版面与字幕长度在翻译阶段就已校验，DTP 和影像阶段不会再重写任何一句。</li>
-        <li><b>单一对接窗口</b>确认与修改请求都汇总到一位负责人，一次处理完毕。</li>
-      </ul>
-      <p class="onep-foot">同一份稿子不会被处理两次。PPT、白皮书、卡片新闻、产品目录、培训影像和字幕，都从同一张订单出货。</p>
-    </article>
-  </div>
-  <div class="onep-gain">
-    <div class="onep-g">
-      <b>成本</b>
-      <p>返工更少、没有供应商之间的交接，同样的交付物成本更低。</p>
+  <div class="dg-cmp2">
+    <div class="dg-col dg-bad">
+      <div class="dg-ch"><span class="dg-m">✕</span><h4>拆分给三家</h4><small>翻译 / DTP / 字幕</small></div>
+      <p class="dg-who">分工看似清晰，临近交付时标准却分成三套。</p>
+      <ul class="dg-vendors"><li>翻译公司</li><li>DTP 公司</li><li>影像公司</li></ul>
+      <div class="dg-backforths"><b>确认邮件 &amp; 修改请求来回往返</b></div>
+      <ul class="dg-risks"><li><i>✕</i><span>翻译按原文分段，DTP 按版面重新断行 → 断了句要回头再问译者</span></li><li><i>✕</i><span>一换语言文字长短就变，表格 &amp; 图表溢出 → 删减文字再退回重译</span></li><li><i>✕</i><span>台词一改，字幕长度 &amp; 停留时间全部重算 → 两个团队互相等文件</span></li></ul>
+      <div class="dg-res"><span>交付日推迟</span><span>多出来的返工 = 成本</span></div>
     </div>
-    <div class="onep-g">
-      <b>工期</b>
-      <p>三支团队共用一张排程：原本花在修改上的时间，直接从交付日里省下来。</p>
+    <div class="dg-col dg-good">
+      <div class="dg-ch"><span class="dg-m">○</span><h4>交给 ESSENDER 一家</h4><small>一家公司，三支团队</small></div>
+      <p class="dg-who">三支团队共用启动时定下的标准，中途不会改变。</p>
+      <ul class="dg-teams"><li>翻译团队</li><li>DTP 团队</li><li>字幕团队</li></ul>
+      <div class="dg-oneline"><b>统一交付标准</b></div>
+      <ul class="dg-gains"><li><i>○</i><span><b>无需返工的完成度</b> — 从翻译阶段就同时看版面 &amp; 字幕长度</span></li><li><i>○</i><span><b>单一对接窗口</b> — 确认 &amp; 修改请求都汇到一位负责人</span></li><li><i>○</i><span><b>一次下单</b> — PPT、白皮书、卡片新闻、产品目录、培训影像、字幕</span></li></ul>
+      <div class="dg-res dg-good"><span>返工减少 = 成本降低</span><span>工期缩短</span></div>
     </div>
   </div>
-  <p class="onep-q">不必协调三家供应商，把工作交给按同一标准运作的一支团队。</p>
 </div></section>
 
 <style>
@@ -637,6 +708,44 @@ h3.lb{font-size:18px;margin:0 0 14px}
   <p class="lead">同一句话，直译与真正本地化，结果完全不同。用鼠标或手指刮开灰色卡片。</p>
   <div class="scards" id="scards"></div>
   <p class="wnote">注：说明书、产品目录这类以信息为先的内容，准确直译是底线。</p>
+  <table class="dg-tbl">
+    <thead>
+      <tr><th class="dg-c1">比较项</th><th class="dg-c2">AI 翻译初稿</th><th class="dg-c3">ESSENDER “成品”</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+          <th>第一份结果</th>
+          <td class="dg-no" data-l="AI 翻译初稿"><span class="dg-bdg dg-x">✕</span>逐词替换的直译</td>
+          <td class="dg-yes" data-l="ESSENDER “成品”"><span class="dg-bdg dg-o">○</span>目标语母语者重写的本地化</td>
+        </tr>
+        <tr>
+          <th>语境 &amp; 语气</th>
+          <td class="dg-no" data-l="AI 翻译初稿"><span class="dg-bdg dg-x">✕</span>一句一句处理，不了解读者 &amp; 用途</td>
+          <td class="dg-yes" data-l="ESSENDER “成品”"><span class="dg-bdg dg-o">○</span>先设计最终用途 &amp; 读者</td>
+        </tr>
+        <tr>
+          <th>术语 &amp; 专有名词</th>
+          <td class="dg-no" data-l="AI 翻译初稿"><span class="dg-bdg dg-x">✕</span>各文档写法不一</td>
+          <td class="dg-yes" data-l="ESSENDER “成品”"><span class="dg-bdg dg-o">○</span>分行业术语表 &amp; 第三轮交叉复核</td>
+        </tr>
+        <tr>
+          <th>审校</th>
+          <td class="dg-no" data-l="AI 翻译初稿"><span class="dg-bdg dg-x">✕</span>没有人工审校</td>
+          <td class="dg-yes" data-l="ESSENDER “成品”"><span class="dg-bdg dg-o">○</span>译者 &amp; 母语者交叉复核 + AI 检测器最终检查</td>
+        </tr>
+        <tr>
+          <th>交付形态</th>
+          <td class="dg-no" data-l="AI 翻译初稿"><span class="dg-bdg dg-x">✕</span>只有文本</td>
+          <td class="dg-yes" data-l="ESSENDER “成品”"><span class="dg-bdg dg-o">○</span>DTP &amp; 字幕 &amp; 配音 &amp; 印刷</td>
+        </tr>
+        <tr>
+          <th>责任</th>
+          <td class="dg-no" data-l="AI 翻译初稿"><span class="dg-bdg dg-x">✕</span>出了错没人负责</td>
+          <td class="dg-yes" data-l="ESSENDER “成品”"><span class="dg-bdg dg-o">○</span>1:1 专属 PM &amp; 交付后 30 天免费保障</td>
+        </tr>
+    </tbody>
+  </table>
+  
   <p class="quote">ESSENDER 不是翻译公司。<br>我们从触及语言本质的口译与笔译开始，以本地化伙伴的身份收尾，交付可以直接投入使用的“成品”。</p>
 </div></section>
 
@@ -1248,10 +1357,24 @@ const P=[
 ];
 let pi=0;
 const preShort=x=>{const m=[['项目组','项目组 · PM + 行业专家'],['术语表','行业术语表提取'],['通读原文','原文分析'],['Zoom','语气确认会议 / Zoom'],['按语言','项目组 · PM + 行业专家'],['按行业','行业术语表']];for(const [k,v] of m){if(x.includes(k))return v;}return x.length>26?x.slice(0,25)+'…':x;};
+const BD={"pre": ["组建项目组 & 指派 PM", "按行业提取术语表", "原文细读分析"], "steps": [["咨询 & 洽谈", "确认用途 & 读者 & 交付格式", ""], ["初译", "源语言母语译者", "语气核对，按需提供"], ["母语本地化", "目标语言母语者第二轮作业", ""], ["交叉复核", "译者 & 母语审校第三轮", "追加审校，按需提供"], ["“成品”交付", "长度对齐 & 最终润色", ""]], "chips": ["AI 检测器<b>最终检查</b>", "作业确认书", "翻译证明", "交易明细", "<b>100%</b> 人工"]};
 const drawP=()=>{const p=P[pi];
  $('tabs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',i===pi));
- const steps=p.s.map((x,i)=>{const opt=/\[on request\]/i.test(x);const t=x.replace(/\s*\[on request\]\s*/gi,' ').trim();const last=i===p.s.length-1;return `<li class="nd${opt?' opt':''}${last?' last':''}"><span class="no">${String(i+1).padStart(2,'0')}</span><span class="tx">${esc(t)}</span>${opt?'<em>可选</em>':''}</li>`;}).join('');
- $('proc').innerHTML=`<div class="badges"><span>专家主导</span>${p.human===false?'':'<span>100% 人工</span>'}</div><div class="pre2"><b>前置</b>${p.pre.map(x=>`<span class="pc">${esc(preShort(x))}</span>`).join('')}</div><ol class="steps2">${steps}</ol><div class="pnotes">${p.docs?`<span>${esc(p.docs)} 可按需出具</span>`:''}${p.extra?`<span>${esc(p.extra)}</span>`:''}</div>`;};
+ let h='';
+ if(pi===0){
+  h+=`<div class="dg-pre"><span class="dg-lb">PRE</span>${BD.pre.map(x=>`<span class="dg-pc">${esc(x)}</span>`).join('')}</div>`;
+  h+=`<div class="dg-flow">${BD.steps.map((s,i)=>`<div class="dg-st"><span class="dg-dot"></span><div class="dg-n">STEP ${String(i+1).padStart(2,'0')}</div><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p>${s[2]?`<span class="dg-opt">${esc(s[2])}</span>`:''}</div>`).join('')}</div>`;
+  h+=`<div class="dg-frow">${BD.chips.map((c,i)=>`<span class="dg-chip${i===0?' dg-dark':''}">${c}</span>`).join('')}</div>`;
+  if(p.extra) h+=`<p class="dg-note">${esc(p.extra)}</p>`;
+ }else{
+  h+=`<div class="dg-pre"><span class="dg-lb">PRE</span>${p.pre.map(x=>`<span class="dg-pc">${esc(preShort(x))}</span>`).join('')}</div>`;
+  h+=`<div class="dg-flow">${p.s.map((x,i)=>{const opt=/\[on request\]/i.test(x);const t=x.replace(/\s*\[on request\]\s*/gi,' ').trim();return `<div class="dg-st"><span class="dg-dot"></span><div class="dg-n">STEP ${String(i+1).padStart(2,'0')}</div><h4>${esc(t)}</h4>${opt?'<span class="dg-opt">可选</span>':''}</div>`;}).join('')}</div>`;
+  h+=`<div class="dg-frow">${p.docs?p.docs.split('/').map(x=>`<span class="dg-chip">${esc(x.trim())}</span>`).join(''):''}<span class="dg-chip">${BD.chips[4]}</span></div>`;
+  if(p.docs) h+=`<p class="dg-note">${esc(""+p.docs+" 可按需出具")}</p>`;
+  if(p.extra) h+=`<p class="dg-note">${esc(p.extra)}</p>`;
+ }
+ $('proc').innerHTML=h;};
+
 $('tabs').innerHTML=P.map((p,i)=>`<button type="button" role="tab" data-i="${i}">${esc(p.n)}</button>`).join('');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pi=+b.dataset.i;drawP();});
 $('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;pi=(pi+(e.key==='ArrowRight'?1:P.length-1))%P.length;drawP();$('tabs').children[pi].focus();});

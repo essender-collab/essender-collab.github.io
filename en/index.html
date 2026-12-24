@@ -1817,112 +1817,138 @@ footer .fl .kb{margin-top:2px}
 @media(max-width:700px){footer .kb{width:100%;justify-content:center}}
 </style>
 
-<!-- ══ ESSENDER AGENT (2026-12-24) | B안 헤드셋 AI 에이전트 | 하이브리드 위젯: 삭제 시 이 블록 전체 제거로 롤백 ══ -->
+<!-- ══ ESSENDER AGENT (2026-12-24 soft UI v2) | B안 헤드셋 AI 에이전트 | 하이브리드 위젯: 삭제 시 이 블록 전체 제거로 롤백 ══ -->
 <style id="esagt-css-20261224">
-#esagt,.esagt-fab,.esagt-label,.esagt-panel{font-family:Pretendard,"Pretendard",system-ui,-apple-system,"Malgun Gothic",sans-serif}
+#esagt,.esagt-fab,.esagt-label,.esagt-panel{font-family:Pretendard,"Pretendard","Inter Tight",system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Arabic","Noto Sans Thai","Noto Sans Devanagari","Noto Sans Khmer","Noto Sans Lao","Noto Sans Myanmar",sans-serif}
 #esagt .esagt-fab *,#esagt .esagt-panel *{box-sizing:border-box}
-#esagt .esagt-fab{position:fixed;right:22px;bottom:88px;z-index:220;width:64px;height:64px;padding:0;margin:0;border-radius:50%;background:#fff;border:2px solid #000;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.28),0 10px 24px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent;transition:border-color .18s,transform .18s}
-#esagt .esagt-fab img{width:56px;height:56px;display:block;border-radius:50%;pointer-events:none}
-#esagt .esagt-fab:hover{border-color:#F37021;transform:translateY(-2px)}
-#esagt .esagt-fab:focus-visible{outline:3px solid #F37021;outline-offset:2px}
-#esagt .esagt-live{position:absolute;right:1px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#F37021;border:2px solid #fff;pointer-events:none}
-#esagt .esagt-label{position:fixed;right:96px;bottom:100px;z-index:210;background:#000;color:#fff;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.2;display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #000;box-shadow:0 6px 18px rgba(0,0,0,.2);pointer-events:none}
-#esagt .esagt-label i{display:inline-block;width:8px;height:8px;background:#F37021}
-#esagt .esagt-label small{font-family:"Inter Tight",Pretendard,sans-serif;font-weight:500;font-size:11px;color:#bdbdbd;letter-spacing:.04em}
-#esagt .esagt-label::after{content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%) rotate(45deg);width:12px;height:12px;background:#000}
+#esagt .esagt-fab{position:fixed;right:22px;bottom:88px;z-index:220;width:60px;height:60px;padding:0;margin:0;border-radius:50%;background:#fff;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.12),0 12px 28px rgba(0,0,0,.20);-webkit-tap-highlight-color:transparent;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;animation:esagtBreathe 3.4s ease-in-out infinite}
+#esagt .esagt-fab img{width:52px;height:52px;display:block;border-radius:50%;pointer-events:none}
+#esagt .esagt-fab:hover{animation:none;transform:scale(1.06);box-shadow:0 6px 14px rgba(0,0,0,.14),0 18px 36px rgba(0,0,0,.24)}
+#esagt .esagt-fab:active{transform:scale(.96)}
+#esagt .esagt-fab:focus-visible{outline:3px solid #F37021;outline-offset:3px}
+#esagt .esagt-live{position:absolute;right:2px;bottom:3px;width:13px;height:13px;border-radius:50%;background:#22C55E;border:2px solid #fff;pointer-events:none;animation:esagtPulse 2.6s ease-out infinite}
+#esagt .esagt-label{position:fixed;right:94px;bottom:101px;z-index:210;background:#0B0B0C;color:#fff;padding:9px 14px;font-size:13px;font-weight:700;line-height:1.2;display:flex;align-items:center;gap:7px;white-space:nowrap;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.22);pointer-events:none}
+#esagt .esagt-label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#F37021}
+#esagt .esagt-label small{font-family:"Inter Tight",Pretendard,sans-serif;font-weight:600;font-size:10.5px;color:#bdbdbd;letter-spacing:.04em}
+#esagt .esagt-label::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:#0B0B0C}
 #esagt .esagt-label[hidden]{display:none}
-#esagt .esagt-panel{position:fixed;right:22px;bottom:164px;z-index:230;width:432px;max-width:calc(100vw - 24px);height:760px;max-height:calc(100vh - 186px);max-height:calc(100dvh - 186px);background:#fff;border:2px solid #000;display:flex;flex-direction:column;box-shadow:0 8px 0 rgba(0,0,0,.28),0 18px 44px rgba(0,0,0,.22);color:#000;overflow:hidden}
+#esagt .esagt-panel{position:fixed;right:22px;bottom:160px;z-index:230;width:432px;max-width:calc(100vw - 24px);height:740px;max-height:calc(100vh - 178px);max-height:calc(100dvh - 178px);background:#fff;border:0;border-radius:24px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.18),0 4px 14px rgba(0,0,0,.08);color:#17181a;overflow:hidden;transform-origin:100% 100%;animation:esagtPop .42s cubic-bezier(.22,1,.36,1) both}
 #esagt .esagt-panel[hidden]{display:none}
-#esagt .esagt-hd{background:#000;color:#fff;height:62px;flex:0 0 auto;display:flex;align-items:center;gap:11px;padding:0 14px;position:relative}
-#esagt .esagt-hd::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:#F37021}
-#esagt .esagt-av{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #fff;flex:0 0 auto}
-#esagt .esagt-av img{width:36px;height:36px;display:block}
+#esagt .esagt-hd{background:#0B0B0C;color:#fff;min-height:68px;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:18px 18px 14px 20px;position:relative}
+#esagt .esagt-hd::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#F37021,#FF8A3D)}
+#esagt .esagt-av{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto;box-shadow:0 0 0 2px rgba(243,112,33,.6)}
+#esagt .esagt-av img{width:38px;height:38px;display:block}
 #esagt .esagt-hd h3{margin:0;font-size:16px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#fff}
-#esagt .esagt-hd p{margin:3px 0 0;font-size:11px;font-weight:500;color:#c9c9c9;display:flex;align-items:center;gap:5px;line-height:1.2}
-#esagt .esagt-hd p i{display:inline-block;width:6px;height:6px;background:#F37021}
-#esagt .esagt-x{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:4px 2px 6px 8px}
-#esagt .esagt-x:hover{color:#F37021}
-#esagt .esagt-x:focus-visible{outline:2px solid #F37021;outline-offset:1px}
-#esagt .esagt-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:11px 14px 6px;background:#fff;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#esagt .esagt-hd p{margin:4px 0 0;font-size:11.5px;font-weight:500;color:#cfcfd4;display:flex;align-items:center;gap:6px;line-height:1.2}
+#esagt .esagt-hd p i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.22)}
+#esagt .esagt-x{margin-left:auto;width:34px;height:34px;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.10);border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .18s,transform .22s}
+#esagt .esagt-x:hover{background:#F37021;transform:rotate(90deg)}
+#esagt .esagt-x:focus-visible{outline:2px solid #F37021;outline-offset:2px}
+#esagt .esagt-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 8px;background:linear-gradient(180deg,#fff 0%,#fbfbfc 100%);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 #esagt .esagt-body::-webkit-scrollbar{width:6px}
-#esagt .esagt-body::-webkit-scrollbar-thumb{background:#d0d0d0}
-#esagt .esagt-msg{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
-#esagt .esagt-mini{width:24px;height:24px;flex:0 0 auto;margin-top:0}
-#esagt .esagt-mini img{width:24px;height:24px;display:block;border-radius:50%}
-#esagt .esagt-b{max-width:352px;font-size:12.8px;line-height:1.5;padding:8px 11px;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
-#esagt .esagt-msg.bot .esagt-b{background:#f5f5f5;border:1px solid #e3e3e3;color:#000}
+#esagt .esagt-body::-webkit-scrollbar-thumb{background:#d9d9de;border-radius:999px}
+#esagt .esagt-msg{display:flex;gap:8px;margin-bottom:10px;align-items:flex-start}
+#esagt .esagt-mini{width:26px;height:26px;flex:0 0 auto;margin-top:0}
+#esagt .esagt-mini img{width:26px;height:26px;display:block;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+#esagt .esagt-b{max-width:350px;font-size:13px;line-height:1.55;padding:10px 14px;white-space:pre-line;overflow-wrap:anywhere}
+#esagt .esagt-msg.bot .esagt-b{background:#F5F6F8;border-radius:18px;border-top-left-radius:6px;color:#17181a;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 #esagt .esagt-msg.user{justify-content:flex-end}
-#esagt .esagt-msg.user .esagt-b{background:#F37021;color:#fff;font-weight:500;border:1px solid #F37021;max-width:320px}
-#esagt .esagt-b a{color:#000;font-weight:700;text-decoration:underline;text-decoration-color:#F37021;text-underline-offset:2px;word-break:break-all}
-#esagt .esagt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 9px 32px}
-#esagt .esagt-chip{border:1px solid #000;background:#fff;color:#000;font:inherit;font-size:11.5px;font-weight:700;line-height:1.2;padding:5px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-#esagt .esagt-chip i{width:5px;height:5px;background:#F37021;display:inline-block}
-#esagt .esagt-chip:hover{background:#F37021;border-color:#F37021;color:#fff}
+#esagt .esagt-msg.user .esagt-b{background:linear-gradient(135deg,#F37021,#FF8A3D);color:#fff;font-weight:500;border-radius:18px;border-top-right-radius:6px;max-width:320px;box-shadow:0 6px 16px rgba(243,112,33,.26)}
+#esagt .esagt-b a{color:#C2500E;font-weight:700;text-decoration:underline;text-decoration-color:rgba(243,112,33,.55);text-underline-offset:2px;word-break:break-all}
+#esagt .esagt-msg.user .esagt-b a{color:#fff}
+#esagt .esagt-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px 34px}
+#esagt .esagt-chip{border:1px solid rgba(243,112,33,.28);background:#fff;color:#C2500E;font:inherit;font-size:11.5px;font-weight:700;line-height:1.2;padding:7px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0,0,0,.05);transition:transform .18s cubic-bezier(.22,1,.36,1),background .18s,color .18s,box-shadow .18s}
+#esagt .esagt-chip i{width:5px;height:5px;border-radius:50%;background:#F37021;display:inline-block}
+#esagt .esagt-chip:hover{transform:translateY(-2px);background:linear-gradient(135deg,#F37021,#FF8A3D);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(243,112,33,.28)}
 #esagt .esagt-chip:hover i{background:#fff}
-#esagt .esagt-quickwrap{margin:0 0 10px}
-#esagt .esagt-qlabel{font-size:10.5px;font-weight:700;color:#8c8c8c;letter-spacing:.12em;margin-bottom:5px;display:flex;align-items:center;gap:6px}
-#esagt .esagt-qlabel i{width:6px;height:6px;background:#F37021;display:inline-block}
-#esagt .esagt-quick{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-#esagt .esagt-q{border:1px solid #000;background:#fff;color:#000;font:inherit;font-size:12.5px;font-weight:700;padding:7px 9px;cursor:pointer;display:flex;align-items:center;gap:8px;text-align:left;line-height:1.25;min-height:40px;min-width:0}
-#esagt .esagt-q svg{flex:0 0 auto;width:17px;height:17px}
-#esagt .esagt-q:hover{background:#F37021;border-color:#F37021;color:#fff}
+#esagt .esagt-quickwrap{margin:2px 0 12px}
+#esagt .esagt-qlabel{font-size:10.5px;font-weight:700;color:#8c8c8c;letter-spacing:.12em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+#esagt .esagt-qlabel i{width:6px;height:6px;border-radius:50%;background:#F37021;display:inline-block}
+#esagt .esagt-quick{display:flex;flex-wrap:wrap;gap:8px}
+#esagt .esagt-q{border:1px solid rgba(243,112,33,.16);background:#FFF4EC;color:#1c1c1e;font:inherit;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;line-height:1.2;min-height:38px;min-width:0;box-shadow:0 2px 6px rgba(243,112,33,.08);transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,background .18s,color .18s,border-color .18s}
+#esagt .esagt-q svg{flex:0 0 auto;width:15px;height:15px;stroke:#F37021}
+#esagt .esagt-q:hover{transform:translateY(-2px);background:linear-gradient(135deg,#F37021,#FF8A3D);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(243,112,33,.30)}
 #esagt .esagt-q:hover svg{stroke:#fff}
-#esagt .esagt-q span{display:flex;flex-direction:column;gap:2px;line-height:1.2;min-width:0}
-#esagt .esagt-q small{font-size:9.5px;font-weight:500;color:#666;line-height:1.2}
-#esagt .esagt-q:hover small{color:#fff}
-#esagt .esagt-q:focus-visible,#esagt .esagt-chip:focus-visible{outline:2px solid #F37021;outline-offset:1px}
-#esagt .esagt-note{font-size:10.5px;color:#8c8c8c;line-height:1.5;margin:0 0 4px 32px}
-#esagt .esagt-ft{flex:0 0 auto;border-top:1px solid #000;padding:9px 12px 8px;background:#fff}
-#esagt .esagt-form{display:flex;gap:7px;margin:0}
-#esagt .esagt-form input{flex:1;min-width:0;height:38px;border:1px solid #000;border-radius:0;padding:8px 10px;font:inherit;font-size:12.5px;color:#000;background:#fff;outline:none;-webkit-appearance:none;appearance:none}
-#esagt .esagt-form input::placeholder{color:#9a9a9a}
-#esagt .esagt-form input:focus{border-color:#F37021;box-shadow:inset 0 0 0 1px #F37021}
-#esagt .esagt-form button{width:46px;height:38px;flex:0 0 auto;border:1px solid #F37021;background:#F37021;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:0;padding:0}
-#esagt .esagt-form button:hover{background:#000;border-color:#000}
-#esagt .esagt-form button:disabled{opacity:.55;cursor:default}
-#esagt .esagt-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px;font-size:10.5px;color:#8c8c8c;line-height:1.2}
+#esagt .esagt-q small{font-size:10px;font-weight:500;color:#9a6a48;margin-left:3px}
+#esagt .esagt-q:hover small{color:rgba(255,255,255,.92)}
+#esagt .esagt-q:focus-visible,#esagt .esagt-chip:focus-visible{outline:2px solid #F37021;outline-offset:2px}
+#esagt .esagt-note{font-size:10.5px;color:#8c8c8c;line-height:1.5;margin:0 0 6px 34px}
+#esagt .esagt-ft{flex:0 0 auto;border-top:0;padding:10px 14px 12px;background:#fff;box-shadow:0 -8px 18px rgba(0,0,0,.04)}
+#esagt .esagt-form{display:flex;align-items:center;gap:4px;margin:0;background:#F3F4F6;border:1.5px solid transparent;border-radius:999px;padding:4px 4px 4px 16px;transition:background .18s,border-color .18s,box-shadow .18s}
+#esagt .esagt-form:focus-within{background:#fff;border-color:rgba(243,112,33,.55);box-shadow:0 0 0 4px rgba(243,112,33,.14)}
+#esagt .esagt-form input{flex:1;min-width:0;height:38px;border:0;border-radius:999px;padding:0 6px;font:inherit;font-size:13px;color:#17181a;background:transparent;outline:none;-webkit-appearance:none;appearance:none}
+#esagt .esagt-form input::placeholder{color:#9a9aa0}
+#esagt .esagt-form button{width:38px;height:38px;flex:0 0 auto;border:0;border-radius:50%;background:linear-gradient(135deg,#F37021,#FF8A3D);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 4px 10px rgba(243,112,33,.32);transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,filter .18s}
+#esagt .esagt-form button:hover{transform:scale(1.06);filter:brightness(1.05);box-shadow:0 6px 14px rgba(243,112,33,.40)}
+#esagt .esagt-form button:active{transform:scale(.94)}
+#esagt .esagt-form button:disabled{opacity:.55;cursor:default;transform:none}
+#esagt .esagt-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;padding:0 6px;font-size:10.5px;color:#8c8c8c;line-height:1.2}
 #esagt .esagt-meta b{color:#F37021}
-#esagt .esagt-link{background:none;border:0;padding:0;margin:0;font:inherit;font-size:10.5px;font-weight:700;color:#000;cursor:pointer;text-decoration:underline;text-decoration-color:#F37021;text-underline-offset:2px;white-space:nowrap}
+#esagt .esagt-link{background:none;border:0;padding:0;margin:0;font:inherit;font-size:10.5px;font-weight:700;color:#17181a;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(243,112,33,.6);text-underline-offset:2px;white-space:nowrap}
 #esagt .esagt-link:hover{color:#F37021}
+@keyframes esagtPop{0%{opacity:0;transform:translateY(18px) scale(.90)}55%{opacity:1;transform:translateY(-3px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes esagtBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes esagtPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+html[lang=ko] #esagt .esagt-b{word-break:keep-all}
+/* RTL (ar) — launcher and panel mirror to the left like the site's WhatsApp button */
+#esagt[dir=rtl] .esagt-fab{right:auto;left:22px}
+#esagt[dir=rtl] .esagt-label{right:auto;left:94px}
+#esagt[dir=rtl] .esagt-label::after{right:auto;left:-5px}
+#esagt[dir=rtl] .esagt-panel{right:auto;left:22px;transform-origin:0 100%}
+#esagt[dir=rtl] .esagt-x{margin-left:0;margin-right:auto}
+#esagt[dir=rtl] .esagt-hd{padding:18px 20px 14px 18px}
+#esagt[dir=rtl] .esagt-msg.bot .esagt-b{border-top-left-radius:18px;border-top-right-radius:6px}
+#esagt[dir=rtl] .esagt-msg.user .esagt-b{border-top-right-radius:18px;border-top-left-radius:6px}
+#esagt[dir=rtl] .esagt-chips{margin:0 34px 10px 0}
+#esagt[dir=rtl] .esagt-note{margin:0 34px 6px 0}
+#esagt[dir=rtl] .esagt-q{text-align:right}
+#esagt[dir=rtl] .esagt-q small{margin-left:0;margin-right:3px}
+#esagt[dir=rtl] .esagt-form{padding:4px 16px 4px 4px}
+#esagt[dir=rtl] .esagt-form button svg{transform:scaleX(-1)}
 @media (max-width:700px){
-  #esagt .esagt-fab{right:14px;bottom:74px;width:56px;height:56px}
-  #esagt .esagt-fab img{width:48px;height:48px}
+  #esagt .esagt-fab{right:14px;bottom:72px;width:58px;height:58px}
+  #esagt .esagt-fab img{width:50px;height:50px}
   #esagt .esagt-label{display:none}
-  #esagt .esagt-panel{right:10px;left:10px;width:auto;max-width:none;bottom:138px;height:calc(100vh - 152px);height:calc(100dvh - 152px);max-height:660px}
-  #esagt .esagt-quick{grid-template-columns:1fr 1fr}
+  #esagt .esagt-panel{right:10px;left:10px;width:auto;max-width:none;bottom:138px;height:calc(100vh - 152px);height:calc(100dvh - 152px);max-height:660px;border-radius:22px}
+  #esagt .esagt-quick{gap:7px}
+  #esagt .esagt-q{padding:8px 12px;font-size:12px;min-height:36px}
+  #esagt[dir=rtl] .esagt-fab{left:14px;right:auto}
+  #esagt[dir=rtl] .esagt-panel{left:10px;right:10px}
 }
 @media (prefers-reduced-motion:reduce){
-  #esagt .esagt-fab{transition:none}
+  #esagt .esagt-fab,#esagt .esagt-live{animation:none}
+  #esagt .esagt-panel{animation:none}
+  #esagt .esagt-fab,#esagt .esagt-q,#esagt .esagt-chip,#esagt .esagt-form button,#esagt .esagt-x{transition:none}
 }
 </style>
 <div id="esagt" data-esagt-lang="en">
   <div class="esagt-label" id="esagtLabel"><i></i>Essender Agent <small>AI CHAT</small></div>
   <button type="button" class="esagt-fab" id="esagtFab" aria-label="Open the Essender Agent" aria-controls="esagtPanel" aria-expanded="false">
-    <img data-esagt-avatar alt="" width="56" height="56">
+    <img data-esagt-avatar alt="" width="52" height="52">
     <span class="esagt-live"></span>
   </button>
   <section class="esagt-panel" id="esagtPanel" role="dialog" aria-label="Essender Agent" hidden>
     <header class="esagt-hd">
-      <div class="esagt-av"><img data-esagt-avatar alt="" width="36" height="36"></div>
+      <div class="esagt-av"><img data-esagt-avatar alt="" width="38" height="38"></div>
       <div>
         <h3>Essender Agent</h3>
-        <p><i></i>AI consultation | 24/7 intake</p>
+        <p><i></i>24/7 AI consultation</p>
       </div>
       <button type="button" class="esagt-x" id="esagtClose" aria-label="Close">×</button>
     </header>
     <div class="esagt-body" id="esagtBody">
       <div class="esagt-msg bot">
-        <div class="esagt-mini"><img data-esagt-avatar alt="" width="24" height="24"></div>
+        <div class="esagt-mini"><img data-esagt-avatar alt="" width="26" height="26"></div>
         <div class="esagt-b">Hi, I&#x27;m the Essender Agent.
 Tell me the language, volume, and deadline, and I&#x27;ll walk you through an estimate and how we work.</div>
       </div>
       <div class="esagt-quickwrap">
         <div class="esagt-qlabel"><i></i>QUICK MENU</div>
         <div class="esagt-quick">
-          <button type="button" class="esagt-q" data-esagt-act="estimate"><svg viewBox="0 0 24 24" fill="none" stroke="#F37021" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg><span>Get an estimate</span></button>
-          <button type="button" class="esagt-q" data-esagt-act="language"><svg viewBox="0 0 24 24" fill="none" stroke="#F37021" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Languages &amp; fields</span></button>
-          <button type="button" class="esagt-q" data-esagt-act="urgent"><svg viewBox="0 0 24 24" fill="none" stroke="#F37021" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.5"/></svg><span>Urgent / preview</span></button>
-          <button type="button" class="esagt-q" data-esagt-act="human"><svg viewBox="0 0 24 24" fill="none" stroke="#F37021" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Talk to a human<small>(KakaoTalk/WhatsApp)</small></span></button>
+          <button type="button" class="esagt-q" data-esagt-act="estimate"><svg viewBox="0 0 24 24" fill="none" stroke="#F37021" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg><span>Get an estimate</span></button>
+          <button type="button" class="esagt-q" data-esagt-act="language"><svg viewBox="0 0 24 24" fill="none" stroke="#F37021" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>Languages &amp; fields</span></button>
+          <button type="button" class="esagt-q" data-esagt-act="urgent"><svg viewBox="0 0 24 24" fill="none" stroke="#F37021" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.5"/></svg><span>Urgent / preview</span></button>
+          <button type="button" class="esagt-q" data-esagt-act="human"><svg viewBox="0 0 24 24" fill="none" stroke="#F37021" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9.5L4 20.5z"/><path d="M8 9h8M8 12h5"/></svg><span>Talk to a human<small>(KakaoTalk/WhatsApp)</small></span></button>
         </div>
       </div>
       <div class="esagt-note">AI guidance only. Final pricing and schedules are confirmed by our team after reviewing your files.</div>
@@ -1930,7 +1956,7 @@ Tell me the language, volume, and deadline, and I&#x27;ll walk you through an es
     <footer class="esagt-ft">
       <form class="esagt-form" id="esagtForm" autocomplete="off">
         <input id="esagtInput" type="text" maxlength="800" placeholder="Ask anything (e.g., German contract notarization timeline)" aria-label="Ask a question">
-        <button type="submit" id="esagtSend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7"/></svg></button>
+        <button type="submit" id="esagtSend" aria-label="Send"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
       </form>
       <div class="esagt-meta"><span><b>▪</b> AI consultation | 24/7 intake</span><button type="button" class="esagt-link" data-esagt-act="human">Talk to a team member →</button></div>
     </footer>
@@ -1955,7 +1981,7 @@ Tell me the language, volume, and deadline, and I&#x27;ll walk you through an es
 
   function el(tag,cls,txt){ var n=document.createElement(tag); if(cls) n.className=cls; if(txt!=null) n.textContent=txt; return n; }
   function scrollEnd(){ body.scrollTop=body.scrollHeight; }
-  function mini(){ var m=el('div','esagt-mini'); var im=document.createElement('img'); im.src=MASCOT; im.alt=''; im.width=24; im.height=24; m.appendChild(im); return m; }
+  function mini(){ var m=el('div','esagt-mini'); var im=document.createElement('img'); im.src=MASCOT; im.alt=''; im.width=26; im.height=26; m.appendChild(im); return m; }
   function linkify(text){
     var out=[], re=/(https?:\/\/[^\s<>"']+|[\w.+-]+@[\w-]+\.[\w.-]+)/g, last=0, m;
     function safe(u){
@@ -2058,6 +2084,7 @@ Tell me the language, volume, and deadline, and I&#x27;ll walk you through an es
 })();
 </script>
 <!-- ══ /ESSENDER AGENT ══ -->
+
 
 </body>
 </html>

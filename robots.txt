@@ -1,10 +1,39 @@
 User-agent: *
 Allow: /
 
+# 검색엔진 크롤러
 User-agent: Yeti
 Allow: /
 
 User-agent: Googlebot
 Allow: /
+
+# AI 검색·생성형 AI 크롤러 (2026-12-24 명시 허용)
+# - OAI-SearchBot: ChatGPT 검색 인덱스
+# - GPTBot: OpenAI 크롤링
+# - ClaudeBot / Claude-SearchBot: Anthropic 인용·검색
+# - PerplexityBot: Perplexity 검색
+# - Google-Extended: Gemini 학습·그라운딩 제어 토큰 (검색과 별개)
+# - Applebot-Extended, CCBot(Common Crawl)은 선택 — 쓰지 않으면 주석 처리
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# llms.txt 안내 (비표준이지만 일부 크롤러·도구가 참고)
+# LLMs: https://essender.kr/llms.txt
 
 Sitemap: https://essender.kr/sitemap.xml

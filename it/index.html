@@ -78,6 +78,14 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- GA4 essender.kr 2026-12-24 (measurement ID G-T40QQ0V0M6) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T40QQ0V0M6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-T40QQ0V0M6');
+</script>
 </head>
 <body class="v-black">
 
@@ -1977,5 +1985,33 @@ Dimmi lingua, volume e scadenza: ti spiego subito una stima e come lavoriamo.</d
 </script>
 <!-- ══ /ESSENDER AGENT ══ -->
 
+<!-- GA4 events essender.kr 2026-12-24 -->
+<script id="ga4-events-20261224">
+(function(){
+  var L=document.documentElement.getAttribute('lang')||'';
+  function ev(n,p){ if(typeof gtag!=='function') return; p=p||{}; p.page_lang=L; p.page_path=location.pathname; try{ gtag('event',n,p); }catch(e){} }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var a=t.closest('a[href]');
+    if(a){
+      var h=a.getAttribute('href')||'';
+      if(h.indexOf('open.kakao.com/o/sbeLH7Xd')>-1){
+        var place=a.closest('footer')?'footer':(a.classList.contains('qk')?'float':(a.closest('.btns')?'hero':'other'));
+        ev('click_kakao_openchat',{link_url:h,link_place:place,link_text:(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)});
+      }
+      if(a.classList.contains('btn')&&a.classList.contains('k')&&a.closest('.btns')) ev('click_24h_inquiry',{link_url:h,link_channel:h.indexOf('wa.me')>-1?'whatsapp':'kakaotalk'});
+    }
+    if(t.closest('#esagtFab')){ var pn=document.getElementById('esagtPanel'); if(pn&&pn.hidden) ev('open_essender_agent'); }
+    var chip=t.closest('#esagt [data-esagt-act]');
+    if(chip) ev('send_essender_agent',{method:'chip',chip:chip.getAttribute('data-esagt-act')||''});
+  },true);
+  document.addEventListener('submit',function(e){
+    var f=e.target; if(!f||f.id!=='esagtForm') return;
+    var inp=document.getElementById('esagtInput'); var v=inp&&inp.value?inp.value.trim():'';
+    var sb=document.getElementById('esagtSend');
+    if(v&&!(sb&&sb.disabled)) ev('send_essender_agent',{method:'input'});
+  },true);
+})();
+</script>
 </body>
 </html>
